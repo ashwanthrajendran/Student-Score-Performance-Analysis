@@ -1,0 +1,70 @@
+# ===========================================
+# Monthly Sales Data Analysis using NumPy
+# ===========================================
+
+# Step 1: Import Library
+import numpy as np
+
+# Step 2: Create Monthly Sales Data (in thousands)
+sales = np.array([25, 30, 28, 35, 40, 38, 45, 50, 48, 42, 37, 33])
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# Step 3: Display Sales Data
+print("Monthly Sales Data:\n")
+for i in range(len(months)):
+    print(months[i], ":", sales[i])
+
+# Step 4: Total Sales
+total_sales = np.sum(sales)
+print("\nTotal Annual Sales:", total_sales)
+
+# Step 5: Average Sales
+average_sales = np.mean(sales)
+print("Average Monthly Sales:", average_sales)
+
+# Step 6: Maximum Sales
+max_sales = np.max(sales)
+max_month = months[np.argmax(sales)]
+print("\nHighest Sales:", max_sales, "in", max_month)
+
+# Step 7: Minimum Sales
+min_sales = np.min(sales)
+min_month = months[np.argmin(sales)]
+print("Lowest Sales:", min_sales, "in", min_month)
+
+# Step 8: Standard Deviation
+std_dev = np.std(sales)
+print("\nSales Standard Deviation:", std_dev)
+
+# Step 9: Above Average Months
+print("\nMonths with Above Average Sales:")
+for i in range(len(sales)):
+    if sales[i] > average_sales:
+        print(months[i])
+
+# Step 10: Sales Growth Calculation
+growth = np.diff(sales)
+print("\nMonthly Growth:", growth)
+
+# Step 11: Identify Increasing Trend Months
+print("\nMonths with Sales Increase:")
+for i in range(len(growth)):
+    if growth[i] > 0:
+        print(months[i+1])
+
+# Step 12: Reshape Data
+reshaped = sales.reshape(3, 4)
+print("\nReshaped Sales Data (3x4):\n", reshaped)
+
+# Step 13: Quarterly Sales
+quarter_sales = np.sum(reshaped, axis=1)
+print("\nQuarterly Sales:\n", quarter_sales)
+
+# Step 14: Best Quarter
+best_quarter = np.argmax(quarter_sales) + 1
+print("Best Performing Quarter: Q", best_quarter)
+
+# Step 15: End Message
+print("\nSales Analysis Completed Successfully!")
